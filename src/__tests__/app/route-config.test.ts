@@ -1,5 +1,9 @@
 import fs from 'fs'
 import path from 'path'
+import { generateMetadata } from '../../app/stash/[slug]/page'
+import { getAllStashData } from '../../lib/stash'
+
+jest.mock('next-mdx-remote/rsc', () => ({ MDXRemote: () => null }))
 
 /**
  * Route-level config that has no other surface to assert on. `revalidate`,
@@ -36,6 +40,41 @@ describe('canonical host', () => {
     )
     expect([...origins]).toEqual(['https://www.cooperability.com'])
   })
+})
+
+describe('canonical links', () => {
+  // Read from disk so a new page fails here until it names its own canonical.
+  // One set in the root layout would be inherited by every page that omits it.
+  const STATIC_ROUTES = fs
+    .readdirSync(path.join(process.cwd(), 'src/app'), { recursive: true })
+    .map(String)
+    .filter((file) => path.basename(file) === 'page.tsx' && !file.includes('['))
+    .map((file) => {
+      const dir = path.dirname(file).split(path.sep).join('/')
+      return dir === '.' ? '/' : `/${dir}`
+    })
+
+  it('finds every static route', () => {
+    expect(STATIC_ROUTES).toEqual(
+      expect.arrayContaining(['/', '/demos', '/stash'])
+    )
+  })
+
+  it.each(STATIC_ROUTES)('%s names itself as canonical', async (route) => {
+    const page = await import(`../../app${route === '/' ? '' : route}/page`)
+    expect(page.metadata.alternates?.canonical).toBe(route)
+  })
+
+  it.each(getAllStashData().map(({ id }) => id))(
+    '/stash/%s names itself as canonical and has a description',
+    async (slug) => {
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ slug }),
+      })
+      expect(metadata.alternates?.canonical).toBe(`/stash/${slug}`)
+      expect(metadata.description).toEqual(expect.stringMatching(/\S/))
+    }
+  )
 })
 
 describe('/demos', () => {

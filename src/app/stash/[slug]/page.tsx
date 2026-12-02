@@ -109,6 +109,7 @@ export async function generateMetadata({
   return {
     title: entry.frontMatter.title,
     description: entry.frontMatter.description,
+    alternates: { canonical: `/stash/${slug}` },
     // Not inferred from `title` — without this the share card would show the
     // root layout's site title instead of the entry's.
     openGraph: {

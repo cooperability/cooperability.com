@@ -12,6 +12,7 @@ import styles from '../../styles/utils.module.css'
 export const metadata: Metadata = {
   title: 'Demos',
   description: "Cooper Reed's (Co-Operability) coding projects and tech demos.",
+  alternates: { canonical: '/demos' },
   openGraph: { title: 'Demos | Cooper Reed | Co-Operability' },
 }
 

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Mandelbrot Explorer | Cooper Reed' },
   description:
     'Interactive visualization of the Mandelbrot set fractal using the iterative equation z(n+1) = z(n)^2 + c',
+  alternates: { canonical: '/demos/mandelbrot-explorer' },
   keywords: [
     'Mandelbrot set',
     'fractal',

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Opioid Converter Tool' },
   description:
     'Medical opioid dosage converter and morphine equivalence calculator',
+  alternates: { canonical: '/demos/opioid-converter' },
   openGraph: { title: 'Opioid Converter Tool' },
   manifest: '/icons/opioid-converter.webmanifest',
   icons: { icon: '/icon.ico', apple: '/icons/apple-touch-icon.png' },

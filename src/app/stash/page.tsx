@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Stash',
   description:
     "Cooper Reed's (Co-Operability) stash of published work, recommendations and links.",
+  alternates: { canonical: '/stash' },
   openGraph: { title: 'Stash | Cooper Reed | Co-Operability' },
 }
 
