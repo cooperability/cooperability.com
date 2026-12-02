@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Candlelight | Cooper Reed' },
   description:
     'Candlelight, a survival horror platformer built to be added to the home screen.',
+  alternates: { canonical: '/demos/candlelight' },
   openGraph: { title: 'Candlelight | Cooper Reed', type: 'website' },
   manifest: '/icons/game.webmanifest',
   // Versioned, like the manifest's icons: iOS caches an icon per URL, and an

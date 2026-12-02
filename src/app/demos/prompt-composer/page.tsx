@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Prompt Composer',
   description:
     'Build prompts from the components current evidence says matter, check them live, and get an AI review with a suggested rewrite.',
+  alternates: { canonical: '/demos/prompt-composer' },
   openGraph: { title: 'Prompt Composer | Cooper Reed | Co-Operability' },
   manifest: '/icons/prompt-composer.webmanifest',
   // Metadata keys replace the parent's value rather than merging into it, so
